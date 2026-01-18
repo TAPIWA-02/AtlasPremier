@@ -1,0 +1,29 @@
+﻿@inject AtlasPremier.Services.ITenantService TenantService
+@{
+    var currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+    string selectedLayout;
+
+    if (currentPath.StartsWith("/agency") || currentPath.StartsWith("/tourists"))
+    {
+        selectedLayout = "_LayoutAgency"; // The "Business" suit
+    }
+    else if (currentPath.StartsWith("/tourist/portal"))
+    {
+        selectedLayout = "_LayoutTourist"; // The "Luxury Guest" suit
+    }
+    else if (currentPath.StartsWith("/manager") || currentPath.StartsWith("/admin"))
+    {
+        selectedLayout = "_LayoutManager"; // The "God Mode" suit
+    }
+    else
+    {
+        selectedLayout = "_Layout"; // The "Public" suit (your current code)
+    }
+
+    Layout = selectedLayout;
+}
+@RenderBody()
+
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

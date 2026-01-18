@@ -1,0 +1,155 @@
+/* --- LUXURY PALETTE --- */
+:root {
+    --navy: #001F3F;
+    --gold: #D4AF37;
+    --alabaster: #F8F9FA;
+    --glass: rgba(255, 255, 255, 0.1);
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    --ultra-primary-text: #212529;
+    --ultra-secondary-text: #6c757d;
+    --ultra-bg: #ffffff;
+}
+
+/* --- GLOBAL STYLES --- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--alabaster);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .brand-text {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- GLASSMORPHISM & NAV --- */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* --- HERO & VIDEO --- */
+.hero-wrap {
+    position: relative;
+    height: 85vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+    .hero-video-bg video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.6);
+    }
+
+/* --- REVEAL ON SCROLL --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: var(--transition-smooth);
+}
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* --- LUXURY CARDS --- */
+.luxury-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition-smooth);
+}
+
+    .luxury-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+.img-zoom .card-img-wrap {
+    overflow: hidden;
+    position: relative;
+}
+
+.img-zoom img {
+    transition: transform 0.8s ease;
+    width: 100%;
+}
+
+.img-zoom:hover img {
+    transform: scale(1.1);
+}
+
+/* --- PREMIUM LOCK EFFECT --- */
+.locked-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0.9;
+}
+/* Standard text that flips in Dark/Light mode */
+.theme-text {
+    color: var(--bs-body-color);
+}
+
+.theme-text-muted {
+    color: var(--bs-secondary-color);
+}
+
+/* Ensure your cards adapt too */
+.agency-card, .ultra-card {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border: 1px solid var(--bs-border-color);
+}
+
+/* Custom variables for theme toggle support */
+[data-bs-theme="light"] {
+    --ultra-text-primary: #1a1a1a;
+    --ultra-text-secondary: #6c757d;
+    --ultra-card-border: rgba(0,0,0,0.1);
+}
+
+[data-bs-theme="dark"] {
+    --ultra-text-primary: #f8f9fa;
+    --ultra-text-secondary: #adb5bd;
+    --ultra-card-border: rgba(255,255,255,0.1);
+}
+
+.theme-aware-title {
+    color: var(--ultra-text-primary) !important;
+}
+
+.theme-aware-muted {
+    color: var(--ultra-text-secondary) !important;
+}

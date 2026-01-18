@@ -1,0 +1,160 @@
+﻿@model AtlasPremier.Models.AgencyDashboardViewModel
+
+@{
+    ViewData["Title"] = "Operations Command";
+}
+
+<div class="container-fluid reveal">
+    <div class="mb-5">
+        <h1 class="brand-font fw-bold">Welcome back, @Model.AgencyName</h1>
+        <p class="text-muted">Here is what's happening across your travel network today.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="agency-card shadow-sm">
+                <p class="text-muted small fw-bold text-uppercase ls-1">Portfolio Revenue</p>
+                <div class="d-flex align-items-end justify-content-between">
+                    <h2 class="fw-bold mb-0">@Model.TotalRevenue.ToString("C")</h2>
+                    <span class="text-success small mb-1"><i class="bi bi-graph-up"></i> +12%</span>
+                </div>
+                <div class="progress mt-3" style="height: 4px;">
+                    <div class="progress-bar" style="width: 70%; background-color: var(--accent);"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="agency-card shadow-sm">
+                <p class="text-muted small fw-bold text-uppercase ls-1">Active Travelers</p>
+                <div class="d-flex align-items-end justify-content-between">
+                    <h2 class="fw-bold mb-0">@Model.TotalTravelers</h2>
+                    <div class="p-2 rounded-circle" style="background: var(--accent-glow); color: var(--accent);">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="agency-card shadow-sm">
+                <p class="text-muted small fw-bold text-uppercase ls-1">Tour Packages</p>
+                <div class="d-flex align-items-end justify-content-between">
+                    <h2 class="fw-bold mb-0">@Model.TotalTours</h2>
+                    <div class="p-2 rounded-circle bg-light text-primary">
+                        <i class="bi bi-map-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="agency-card shadow-sm">
+                <p class="text-muted small fw-bold text-uppercase ls-1">New Inquiries</p>
+                <div class="d-flex align-items-end justify-content-between">
+                    <h2 class="fw-bold mb-0">@Model.ActiveInquiries</h2>
+                    <div class="p-2 rounded-circle bg-light text-warning">
+                        <i class="bi bi-chat-left-dots-fill"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="agency-card shadow-sm border-0 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold">Recent Traveler Onboarding</h5>
+                    <a asp-controller="Tourists" asp-action="Index" class="btn btn-sm btn-link text-decoration-none" style="color: var(--accent);">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr class="small text-muted">
+                                <th>NAME</th>
+                                <th>NATIONALITY</th>
+                                <th>PASSPORT</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var traveler in Model.RecentTravelers)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-sm me-2 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width:32px; height:32px;">
+                                                <i class="bi bi-person text-muted"></i>
+                                            </div>
+                                            <span class="fw-semibold">@traveler.FullName</span>
+                                        </div>
+                                    </td>
+                                    <td>@traveler.Nationality</td>
+                                    <td class="font-monospace small">@traveler.PassportNumber</td>
+                                    <td class="text-muted small">@traveler.CreatedAt.ToString("MMM dd")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="agency-card p-4 shadow-sm border-0">
+                <h5 class="fw-bold mb-4">Recent Inquiries</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr class="small text-muted text-uppercase">
+                                <th>Traveler</th>
+                                <th>Email</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var inquiry in Model.RecentInquiries)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@inquiry.TravelerName</td>
+                                    <td>@inquiry.TravelerEmail</td>
+                                    <td class="small">@inquiry.SubmittedAt.ToShortDateString()</td>
+                                    <td><a href="#" class="btn btn-sm btn-light">View Details</a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                        <style>
+                            /* Ultra Professional Table Hover */
+.table-hover tbody tr {
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+.table-hover tbody tr:hover {
+    background-color: rgba(var(--accent-rgb), 0.03) !important;
+    transform: scale(1.002);
+}
+
+/* Sidebar Active Indicator */
+.nav-link-agency.active {
+    position: relative;
+}
+.nav-link-agency.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background: white;
+    border-radius: 0 4px 4px 0;
+}
+                        </style>

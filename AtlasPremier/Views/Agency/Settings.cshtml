@@ -1,0 +1,97 @@
+﻿@model AtlasPremier.Models.Tenant
+
+<div class="container py-5 reveal">
+    <div class="row">
+        @* Sidebar Navigation *@
+        <div class="col-md-3 mb-4">
+            <div class="glass p-4 rounded-4 shadow-sm border-gold card-theme-bg">
+                <h5 class="fw-bold brand-font mb-4 theme-aware-title">Agency Portal</h5>
+                <ul class="nav flex-column gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active theme-gold-link" href="#">
+                            <i class="bi bi-palette me-2"></i> Branding
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link theme-aware-muted" href="#">
+                            <i class="bi bi-geo-alt me-2"></i> Locations
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link theme-aware-muted" href="#">
+                            <i class="bi bi-people me-2"></i> Staff
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        @* Settings Form *@
+        <div class="col-md-9">
+            <div class="agency-card p-5 shadow-sm border-0 rounded-4">
+                <h2 class="fw-bold mb-2 theme-aware-title">Agency Settings</h2>
+                <p class="theme-aware-muted mb-4">Customize how your agency appears to tourists on your subdomain.</p>
+                <hr class="mb-4 opacity-10">
+
+                <form asp-action="UpdateSettings" method="post" enctype="multipart/form-data">
+                    @Html.HiddenFor(m => m.Id)
+                    @Html.HiddenFor(m => m.Identifier)
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small theme-aware-title text-uppercase">Display Name</label>
+                            <input asp-for="Name" class="form-control theme-input border-0 px-3 py-2" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small theme-aware-title text-uppercase">Brand Accent Color</label>
+                            <div class="d-flex gap-3 align-items-center">
+                                <input asp-for="ThemeColor" type="color" class="form-control form-control-color border-0 bg-transparent" />
+                                <span class="small theme-aware-muted">Used for buttons and highlights</span>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small theme-aware-title text-uppercase">Welcome Message</label>
+                            <textarea asp-for="WelcomeMessage" class="form-control theme-input border-0 px-3 py-2" rows="3"></textarea>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold small theme-aware-title text-uppercase">Contact Email</label>
+                            <input asp-for="ContactEmail" class="form-control theme-input border-0 px-3 py-2" />
+                        </div>
+                    </div>
+
+                    <div class="mt-5 d-flex justify-content-end">
+                        <button type="submit" class="btn btn-ultra-gold px-5 py-3 rounded-pill fw-bold">
+                            Save Brand Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Theme-Aware Helper Classes */
+    .theme-input {
+        background-color: rgba(128, 128, 128, 0.08);
+        color: var(--ultra-primary-text);
+    }
+
+        .theme-input:focus {
+            background-color: rgba(128, 128, 128, 0.12);
+            color: var(--ultra-primary-text);
+            box-shadow: none;
+        }
+
+    .theme-gold-link {
+        color: #d4af37 !important;
+        font-weight: 600;
+    }
+
+    .card-theme-bg {
+        background-color: var(--ultra-bg);
+    }
+</style>

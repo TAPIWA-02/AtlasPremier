@@ -1,0 +1,83 @@
+﻿@model AtlasPremier.Models.Tour
+
+<div class="container py-5 reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="agency-card shadow-sm border-0 p-5">
+                <h2 class="brand-font fw-bold mb-4">Design New Experience</h2>
+
+                <form asp-action="Create">
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold small uppercase">Package Title</label>
+                            <input asp-for="Title" class="form-control form-control-lg border-0 bg-light" placeholder="e.g. Victoria Falls Luxury Safari" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small uppercase">Price (USD)</label>
+                            <input asp-for="Price" class="form-control form-control-lg border-0 bg-light" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold small uppercase">Province / Region</label>
+                            <input asp-for="Province" class="form-control border-0 bg-light" placeholder="e.g. Matabeleland North" />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small uppercase">Description</label>
+                            <textarea asp-for="Description" class="form-control border-0 bg-light" rows="4"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-bold small uppercase">Cover Image URL</label>
+                            <div class="input-group">
+
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-image"></i></span>
+                                <input asp-for="ImageUrl" class="form-control border-0 bg-light" placeholder="https://images.unsplash.com/photo..."
+                                       value="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800" id="imageUrlInput" />
+                            </div>
+                            <div id="imagePreviewContainer" class="mt-3 d-none">
+                                <p class="small text-muted mb-2">Preview:</p>
+                                <img id="imagePreview" src="#" alt="Preview" class="rounded-3 shadow-sm" style="max-height: 200px; width: 100%; object-fit: cover;" />
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check form-switch p-3 bg-light rounded-3">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="IsGlobalFeatured">
+                                <label class="form-check-label fw-bold" asp-for="IsGlobalFeatured">Feature on Global Hub</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check form-switch p-3 bg-light rounded-3">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="IsPremiumOnly">
+                                <label class="form-check-label fw-bold" asp-for="IsPremiumOnly">Premium Access Only</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top">
+                        <button type="submit" class="btn btn-ultra px-5 py-3">Publish Package</button>
+                        <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+<script>
+    document.getElementById('imageUrlInput').addEventListener('input', function() {
+        const url = this.value;
+        const preview = document.getElementById('imagePreview');
+        const container = document.getElementById('imagePreviewContainer');
+        if (url) {
+            preview.src = url;
+            container.classList.remove('d-none');
+        } else {
+            container.classList.add('d-none');
+        }
+    });
+</script>

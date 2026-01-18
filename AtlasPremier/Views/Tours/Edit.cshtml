@@ -1,0 +1,56 @@
+﻿@model AtlasPremier.Models.Tour
+@{
+    ViewData["Title"] = "Refine Experience";
+}
+
+<div class="container py-5 reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="agency-card shadow-sm border-0 p-5">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="brand-font fw-bold mb-0">Edit Package</h2>
+                    <span class="badge bg-dark">ID: @Model.Id</span>
+                </div>
+
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
+                    <input type="hidden" asp-for="Id" />
+                    @* Crucial: Keep TenantId hidden so it doesn't get lost on save *@
+                    <input type="hidden" asp-for="TenantId" />
+
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold small uppercase">Package Title</label>
+                            <input asp-for="Title" class="form-control form-control-lg border-0 bg-light" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold small uppercase">Price (USD)</label>
+                            <input asp-for="Price" class="form-control form-control-lg border-0 bg-light" />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold small uppercase">Cover Image URL</label>
+                            <input asp-for="ImageUrl" class="form-control border-0 bg-light" placeholder="https://..." />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-bold small uppercase">Description</label>
+                            <textarea asp-for="Description" class="form-control border-0 bg-light" rows="6"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top d-flex justify-content-between">
+                        <div>
+                            <button type="submit" class="btn btn-ultra px-5 py-3">Save Changes</button>
+                            <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

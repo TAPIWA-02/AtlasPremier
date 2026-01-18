@@ -1,0 +1,40 @@
+# version: '3.8'
+
+services:
+  # The Database Chamber
+  atlas-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: atlas_sql_server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - atlas-db-data:/var/opt/mssql/data
+    networks:
+      - atlas-network
+
+  # The Web Application Chamber
+  atlas-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: atlas_web_app
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=atlas-db;Database=AtlasPremierDb;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True;
+    ports:
+      - "8080:80"
+    depends_on:
+      - atlas-db
+    networks:
+      - atlas-network
+
+networks:
+  atlas-network:
+    driver: bridge
+
+# Fixed Indentation here:
+volumes:
+  atlas-db-data:

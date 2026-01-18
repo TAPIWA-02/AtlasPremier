@@ -1,0 +1,67 @@
+﻿@model IEnumerable<AtlasPremier.Models.Tenant>
+
+@{
+    ViewData["Title"] = "Agency Management";
+}
+
+<div class="container py-5 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 reveal">
+        <div>
+            <h1 class="brand-font fw-bold">Heritage Partners</h1>
+            <p class="text-muted">Manage all agencies currently operating within the AtlasPremier ecosystem.</p>
+        </div>
+        <a href="/Agencies/Create" class="btn btn-premium shadow-sm">
+            <i class="bi bi-plus-lg me-2"></i> Add New Partner
+        </a>
+    </div>
+
+    <div class="soft-card shadow-sm border-0 overflow-hidden reveal">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4">Agency / Brand</th>
+                    <th>Subdomain</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var agency in Model)
+                {
+                    <tr>
+                        <td class="ps-4">
+                            <div class="d-flex align-items-center">
+                                <div class="rounded-circle me-3" style="width: 10px; height: 10px; background-color: @agency.ThemeColor"></div>
+                                <div>
+                                    <div class="fw-bold">@agency.Name</div>
+                                    <small class="text-muted">ID: @agency.Id.Substring(0, 8)</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <code class="text-primary">@agency.Identifier</code>
+                        </td>
+                        <td>
+                            <div class="small">@agency.ContactEmail</div>
+                        </td>
+                        <td>
+                            <span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                @* The @() ensures the variable is evaluated before appending the rest of the string *@
+                                <a href="http://@(agency.Identifier).localhost:xxxx" target="_blank" class="btn btn-outline-secondary" title="Visit Site">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                                <button class="btn btn-outline-danger" title="Suspend">
+                                    <i class="bi bi-slash-circle"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

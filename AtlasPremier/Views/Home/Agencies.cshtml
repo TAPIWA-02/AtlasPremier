@@ -1,0 +1,97 @@
+﻿
+@model IEnumerable<AtlasPremier.Models.Tenant>
+@{
+    ViewData["Title"] = "Global Travel Partners";
+}
+
+<div class="bg-dark text-white py-5 mb-5" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/images/global-map.jpg'); background-size: cover; background-position: center;">
+    <div class="container py-5 text-center reveal">
+        <h1 class="display-3 fw-bold brand-font mb-3">Our Global Network</h1>
+        <p class="lead mb-4">Connect with elite travel specialists in every corner of the world.</p>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group input-group-lg shadow">
+                    <input type="text" id="agencySearch" class="form-control border-0" placeholder="Search by name or region...">
+                    <button class="btn btn-premium px-4" type="button"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="row g-4" id="agencyGrid">
+        @foreach (var agency in Model)
+        {
+            <div class="col-lg-4 col-md-6 agency-item">
+                <div class="soft-card h-100 border-0 shadow-sm transition-hover overflow-hidden">
+                    <div style="height: 6px; background-color: @agency.ThemeColor"></div>
+                    
+                    <div class="p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-3 shadow-sm d-flex align-items-center justify-content-center me-3" 
+                                 style="width: 60px; height: 60px; background: white; border: 1px solid #eee;">
+                                 @if(!string.IsNullOrEmpty(agency.LogoUrl)) {
+                                     <img src="@agency.LogoUrl" class="img-fluid p-2" alt="Logo" />
+                                 } else {
+                                     <i class="bi bi-geo-alt fs-3" style="color: @agency.ThemeColor"></i>
+                                 }
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">@agency.Name</h5>
+                                <small class="text-muted text-uppercase fw-bold ls-1">Verified Partner</small>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mb-4" style="min-height: 4.5rem;">
+                            @agency.WelcomeMessage
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="small text-muted"><i class="bi bi-envelope me-1"></i> Contact Available</span>
+                            <a href="http://@(agency.Identifier).localhost:7244" class="btn btn-sm btn-outline-dark rounded-pill px-3">
+                                Visit Agency <i class="bi bi-arrow-right ms-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<section class="bg-light py-5">
+    <div class="container text-center py-4">
+        <h2 class="fw-bold mb-3">Run your own Global Agency?</h2>
+        <p class="text-muted mb-4">Join our elite network of heritage travel partners and get your own subdomain today.</p>
+        <a href="/Agencies/Create" class="btn btn-premium btn-lg px-5 shadow">Apply to Join AtlasPremier</a>
+    </div>
+</section>
+
+<script>
+    // Real-time Search Logic
+    document.getElementById('agencySearch').addEventListener('keyup', function() {
+        let filter = this.value.toLowerCase();
+        let items = document.querySelectorAll('.agency-item');
+        
+        items.forEach(item => {
+            let text = item.textContent.toLowerCase();
+            item.style.display = text.includes(filter) ? '' : 'none';
+        });
+    });
+</script>
+<style>
+    .transition-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .transition-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+        }
+
+    .ls-2 {
+        letter-spacing: 2px;
+    }
+</style>

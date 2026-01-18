@@ -1,0 +1,282 @@
+﻿@model AtlasPremier.Models.Tenant
+@inject AtlasPremier.Services.ITenantService TenantService
+@{
+    var currentTenant = TenantService.GetCurrentTenant();
+    var isAgency = currentTenant != null;
+    var brandName = currentTenant?.Name ?? "AtlasPremier Global";
+    var accentColor = currentTenant?.ThemeColor ?? "#d4af37";
+    ViewData["Title"] = Model?.Name ?? "Global Discovery Hub";
+}
+
+<section class="hero-ultra position-relative d-flex align-items-center justify-content-center overflow-hidden">
+    <div class="hero-parallax-bg"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="container position-relative z-3 text-center text-white">
+        <div class="reveal">
+            <span class="badge rounded-pill px-4 py-2 mb-4 ultra-badge">
+                <i class="bi bi-stars me-2"></i> @(isAgency ? "Premier Local Expert" : "The Global Standard")
+            </span>
+            <h1 class="display-1 fw-bold mb-4 brand-font text-shadow">
+                @(isAgency? currentTenant?.WelcomeMessage: "Heritage Beyond Borders")
+            </h1>
+            <p class="lead mb-5 fs-4 opacity-90 mx-auto" style="max-width: 800px;">
+                @(isAgency
+                                ? $"Experience the soul of the land through the curated lens of {currentTenant?.Name}."
+                                : "Connecting elite travelers to the world's most guarded legacies and local legends.")
+            </p>
+
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+                <a href="/Destinations" class="btn btn-ultra-gold btn-lg px-5 py-3">
+                    <i class="bi bi-compass me-2"></i> Explore Discovery Hub
+                </a>
+                @if (!isAgency)
+                {
+                    <a href="/Home/Agencies" class="btn btn-glass btn-lg px-5 py-3">
+                        <i class="bi bi-briefcase me-2"></i> Partner Network
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+    </div>
+</section>
+
+<section class="container py-120">
+    <div class="row align-items-end mb-5 reveal">
+        <div class="col-lg-7">
+            <h6 class="text-gold text-uppercase fw-bold ls-3">Curated Selection</h6>
+            <h2 class="display-4 fw-bold brand-font">Featured <span class="text-gold">Heritage</span></h2>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+            <p class="text-muted">Handpicked destinations @(isAgency ? "exclusive to our agency" : "from our global partners").</p>
+        </div>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-4 reveal">
+            <div class="ultra-card group">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1547448415-e9f5b28e570d?q=80&w=800" class="img-fluid" alt="Victoria Falls">
+                    <div class="card-overlay"></div>
+                    <div class="card-tag">Nature</div>
+                </div>
+                <div class="card-body-ultra p-4">
+                    <h4 class="fw-bold mb-2">Victoria Falls</h4>
+                    <p class="text-muted small">The Mosi-oa-Tunya. Experience the thunderous power of the world's largest curtain of water.</p>
+                    <a href="/Destinations/Details?id=1" class="btn-link-ultra">Explore Experience <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 reveal">
+            <div class="ultra-card group">
+                <div class="card-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=800" class="img-fluid" alt="Great Zimbabwe">
+                    <div class="card-overlay"></div>
+                    <div class="card-tag">Empire</div>
+                </div>
+                <div class="card-body-ultra p-4">
+                    <h4 class="fw-bold mb-2">Great Zimbabwe</h4>
+                    <p class="text-muted small">Walk the ancient stone corridors of the Munhumutapa Empire's majestic capital.</p>
+                    <a href="/Destinations/Details?id=2" class="btn-link-ultra">Explore Experience <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 reveal">
+            <div class="ultra-card group">
+                <div class="card-image-wrapper">
+                    <div class="premium-badge-float">
+                        <i class="bi bi-lock-fill"></i> Explorer Plus
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?q=80&w=800" class="img-fluid blur-5" alt="Private Safari">
+                    <div class="card-overlay-dark"></div>
+                </div>
+                <div class="card-body-ultra p-4">
+                    <h4 class="fw-bold mb-2">Private Hwange Safari</h4>
+                    <p class="text-muted small">Deep-bush tracking and exclusive night-access to the heart of the elephant kingdom.</p>
+                    <a href="/Pricing" class="btn btn-ultra-gold w-100 py-2 mt-2">Unlock Premium Access</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="metrics-ultra py-5 my-5">
+    <div class="container">
+        <div class="glass-container p-5 reveal">
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <div class="metric-item">
+                        <h2 class="display-3 fw-bold text-white counter" data-target="120">0</h2>
+                        <span class="text-gold fw-bold text-uppercase ls-2 small">Agencies</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-item">
+                        <h2 class="display-3 fw-bold text-white counter" data-target="850">0</h2>
+                        <span class="text-gold fw-bold text-uppercase ls-2 small">Experiences</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-item">
+                        <h2 class="display-3 fw-bold text-white counter" data-target="15">0</h2>
+                        <span class="text-gold fw-bold text-uppercase ls-2 small">UNESCO Sites</span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="metric-item">
+                        <h2 class="display-3 fw-bold text-white counter" data-target="24">0</h2>
+                        <span class="text-gold fw-bold text-uppercase ls-2 small">Concierge</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* --- Ultra Hero & Background --- */
+    .hero-ultra {
+        min-height: 95vh;
+        background: #020617;
+    }
+
+    .hero-parallax-bg {
+        position: absolute;
+        inset: 0;
+        background: url('https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?auto=format&fit=crop&w=1920') center/cover;
+        transform: scale(1.1);
+        filter: brightness(0.4);
+    }
+
+    .hero-vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, transparent 20%, #020617 100%);
+    }
+
+    .ultra-badge {
+        background: rgba(212, 175, 55, 0.15);
+        color: #d4af37;
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        backdrop-filter: blur(5px);
+    }
+
+    /* --- Card Aesthetics --- */
+    .ultra-card {
+        background: var(--bg-soft);
+        border-radius: 30px;
+        overflow: hidden;
+        transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: 1px solid var(--border);
+    }
+
+        .ultra-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+        }
+
+    .card-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 280px;
+    }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+    .ultra-card:hover img {
+        transform: scale(1.1);
+    }
+
+    .card-tag {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.9);
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-uppercase;
+    }
+
+    .premium-badge-float {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        color: #d4af37;
+        font-weight: bold;
+    }
+
+    /* --- Metrics Glassmorphism --- */
+    .metrics-ultra {
+        background: #020617;
+    }
+
+    .glass-container {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 40px;
+    }
+
+    /* --- Utilities --- */
+    .py-120 {
+        padding: 120px 0;
+    }
+
+    .ls-3 {
+        letter-spacing: 3px;
+    }
+
+    .blur-5 {
+        filter: blur(5px);
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Ultra Counter Engine
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const startCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 15);
+                    } else {
+                        counter.innerText = target + (target === 24 ? "h" : "+");
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Intersection Observer for the Metric Section
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) startCounters();
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.metrics-ultra'));
+    </script>
+}

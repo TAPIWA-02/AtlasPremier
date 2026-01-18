@@ -1,0 +1,105 @@
+﻿@model IEnumerable<AtlasPremier.Models.Tourist>
+
+@{
+    ViewData["Title"] = "Travelers Management";
+}
+
+<div class="container mt-5 reveal">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="brand-font fw-bold">Travelers</h2>
+            <p class="text-muted">Manage your agency's global clients and their digital profiles.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-ultra">
+            <i class="bi bi-person-plus-fill me-2"></i> Add New Traveler
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Full Name</th>
+                        <th>Email</th>
+                        <th>Nationality</th>
+                        <th>Passport</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; color: var(--accent);">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    <div>
+                                        <span class="fw-bold d-block theme-text">@item.FullName</span>
+                                        <span class="text-muted x-small">ID: #@item.Id.ToString("D4")</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@item.Email</td>
+                            <td>
+                                <span class="badge rounded-pill bg-light theme-text border">
+                                    @item.Nationality
+                                </span>
+                            </td>
+                            <td class="text-muted small">@item.PassportNumber</td>
+                            <td class="text-end pe-4">
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-light rounded-circle shadow-none" type="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3">
+                                        <li><a class="dropdown-item" asp-action="Details" asp-route-id="@item.Id"><i class="bi bi-eye me-2"></i> View Profile</a></li>
+                                        <li><a class="dropdown-item" asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil me-2"></i> Edit Details</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-trash me-2"></i> Remove</a></li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <div class="py-4">
+                                    <i class="bi bi-people fs-1 d-block mb-3 opacity-25"></i>
+                                    <h5>No travelers found</h5>
+                                    <p class="small">Start by adding your first client to this agency.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .x-small {
+        font-size: 0.75rem;
+    }
+
+    .dropdown-item {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: 0.2s;
+    }
+
+        .dropdown-item:hover {
+            background-color: var(--accent-glow);
+            color: var(--accent);
+        }
+
+        .dropdown-item.text-danger:hover {
+            background-color: #fee2e2;
+        }
+</style>

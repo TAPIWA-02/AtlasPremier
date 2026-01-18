@@ -1,0 +1,43 @@
+﻿@model AtlasPremier.Models.Tourist
+
+@{
+    ViewData["Title"] = "Edit Traveler Profile";
+}
+
+<div class="container py-5 reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="agency-card shadow-sm border-0 p-5">
+                <h2 class="brand-font fw-bold mb-4">Modify Traveler Details</h2>
+
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    @* CRITICAL: Hidden fields to maintain ID and Tenant association *@
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="TenantId" />
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="FullName" class="form-label small fw-bold">Full Name</label>
+                            <input asp-for="FullName" class="form-control border-0 bg-light" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label small fw-bold">Email</label>
+                            <input asp-for="Email" class="form-control border-0 bg-light" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PassportNumber" class="form-label small fw-bold">Passport</label>
+                            <input asp-for="PassportNumber" class="form-control border-0 bg-light" />
+                        </div>
+                    </div>
+
+                    <div class="mt-5 d-flex gap-3">
+                        <button type="submit" class="btn btn-ultra px-5">Save Changes</button>
+                        <a asp-action="Index" class="btn btn-light px-4">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

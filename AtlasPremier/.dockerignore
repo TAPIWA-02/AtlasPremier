@@ -1,0 +1,15 @@
+﻿# Ignore the compiled output folders
+bin/
+obj/
+
+# Ignore local environment settings (Docker uses its own)
+.vs/
+.vscode/
+appsettings.Development.json
+
+# Ignore Git files
+.git/
+.gitignore
+
+# Ignore logs and temp files
+*.log

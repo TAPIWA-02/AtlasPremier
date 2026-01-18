@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="container py-5 mt-5">
+    <div class="row g-5">
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sticky-top" style="top: 100px;">
+                <h5 class="fw-bold mb-4 brand-font text-gold">Privacy Hub</h5>
+                <nav id="privacy-nav" class="nav flex-column gap-2">
+                    <a class="nav-link active ps-0 border-start border-3 border-gold" href="#introduction">Introduction</a>
+                    <a class="nav-link ps-0 text-muted" href="#data-collection">Data Collection</a>
+                    <a class="nav-link ps-0 text-muted" href="#agency-privacy">Agency Transparency</a>
+                    <a class="nav-link ps-0 text-muted" href="#global-compliance">Global Compliance</a>
+                    <a class="nav-link ps-0 text-muted" href="#contact">Contact Us</a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="reveal">
+                <h6 class="text-primary text-uppercase fw-bold ls-2 mb-3">Transparency</h6>
+                <h1 class="display-4 fw-bold mb-5 brand-font">Protecting Your <span class="text-gold italic">Digital Heritage</span></h1>
+
+                <div class="soft-card p-5 border-0 shadow-sm mb-5">
+                    <section id="introduction" class="mb-5">
+                        <h3 class="fw-bold mb-3">1. Introduction</h3>
+                        <p class="text-muted lead">
+                            At AtlasPremier, we believe privacy is the cornerstone of a luxury travel experience. This policy explains how we handle your data across our global network of heritage agencies.
+                        </p>
+                    </section>
+
+                    <section id="data-collection" class="mb-5">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-box me-3 bg-light p-2 rounded-3 text-gold">
+                                <i class="bi bi-shield-lock fs-4"></i>
+                            </div>
+                            <h3 class="fw-bold mb-0">2. Data Collection</h3>
+                        </div>
+                        <p class="text-muted">
+                            We collect information to provide better services to all our users—from figuring out which tours you might love, to ensuring your global logistics are seamless.
+                        </p>
+                        <ul class="list-group list-group-flush border-top mt-3">
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex gap-3">
+                                <i class="bi bi-check2-circle text-success"></i>
+                                <span><strong>Personal Identity:</strong> Name, email, and passport details for international bookings.</span>
+                            </li>
+                            <li class="list-group-item bg-transparent px-0 py-3 d-flex gap-3">
+                                <i class="bi bi-check2-circle text-success"></i>
+                                <span><strong>Travel Preferences:</strong> Dietary needs, accessibility requirements, and heritage interests.</span>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section id="agency-privacy" class="mb-5">
+                        <h3 class="fw-bold mb-3">3. Agency Transparency</h3>
+                        <div class="alert alert-info border-0 rounded-4 p-4">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            <strong>Multi-Tenant Notice:</strong> When you book with a specific agency on AtlasPremier, your data is shared with that specific partner to facilitate your tour. Each agency is bound by our Global Partner Privacy Standard.
+                        </div>
+                    </section>
+
+                    <section id="global-compliance" class="mb-5">
+                        <h3 class="fw-bold mb-3">4. Global Compliance</h3>
+                        <p class="text-muted">
+                            Whether you are exploring the Victoria Falls or the Swiss Alps, we adhere to international standards including GDPR (Europe) and CCPA (California) to ensure your rights are protected worldwide.
+                        </p>
+                    </section>
+                </div>
+
+                <div class="bg-dark text-white p-5 rounded-5 shadow-lg text-center reveal">
+                    <h2 class="brand-font mb-3">Questions about your data?</h2>
+                    <p class="opacity-75 mb-4">Our Global Data Protection team is here to assist you 24/7.</p>
+                    <a href="mailto:privacy@atlaspremier.com" class="btn btn-ultra-gold px-5 py-3 rounded-pill">Contact Privacy Team</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #privacy-nav .nav-link {
+        transition: all 0.3s ease;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+
+        #privacy-nav .nav-link:hover {
+            color: var(--gold) !important;
+            transform: translateX(5px);
+        }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    section {
+        scroll-margin-top: 120px;
+    }
+
+    .ls-2 {
+        letter-spacing: 2px;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Simple Scrollspy behavior
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#privacy-nav .nav-link');
+
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'border-start', 'border-3', 'border-gold');
+                link.classList.add('text-muted');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active', 'border-start', 'border-3', 'border-gold');
+                    link.classList.remove('text-muted');
+                }
+            });
+        });
+    </script>
+}

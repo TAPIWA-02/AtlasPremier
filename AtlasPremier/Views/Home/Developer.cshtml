@@ -1,0 +1,212 @@
+﻿@{
+    ViewData["Title"] = "Developer Hub | AtlasPremier Global API";
+}
+
+<div class="api-hero bg-dark py-5 position-relative overflow-hidden">
+    <div class="hero-glow"></div>
+    <div class="container py-5 position-relative z-1">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal">
+                <div class="badge bg-gold-soft text-gold px-3 py-2 rounded-pill mb-4 border border-gold-low">
+                    <i class="bi bi-cpu-fill me-2"></i> API Version 2.4 (Stable)
+                </div>
+                <h1 class="display-2 fw-bold text-white brand-font mb-4">
+                    The Infrastructure for <span class="text-gold italic">Heritage</span>
+                </h1>
+                <p class="lead text-white opacity-75 mb-5">
+                    AtlasPremier's developer-first platform allows you to programmatically manage tours,
+                    cross-tenant logistics, and global payments with a single integration.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="#docs" class="btn btn-ultra-gold px-4 py-3">View Documentation</a>
+                    <button class="btn btn-outline-light px-4 py-3 rounded-pill">Get API Key</button>
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+                <div class="terminal-window shadow-2xl">
+                    <div class="terminal-header d-flex align-items-center px-3 py-2">
+                        <div class="d-flex gap-2">
+                            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        </div>
+                        <span class="mx-auto small opacity-50 text-white font-monospace">bash — AtlasPremier-CLI</span>
+                    </div>
+                    <div class="terminal-body p-4 font-monospace">
+                        <div class="line mb-2"><span class="text-success">$</span> <span class="text-white">atlas init --project global-heritage</span></div>
+                        <div class="line mb-2 text-muted">Initializing global tenant synchronization...</div>
+                        <div class="line mb-2 text-info">[OK] Connected to AtlasPremier-Mainnet</div>
+                        <div class="line mb-0"><span class="text-success">$</span> <span class="text-white">atlas tours list --tenant "zim-safaris"</span></div>
+                        <div class="line mt-2 text-warning">
+                            { <br>
+                            &nbsp;&nbsp;"id": "tour_99a2", <br>
+                            &nbsp;&nbsp;"title": "Great Zimbabwe Experience", <br>
+                            &nbsp;&nbsp;"price": 450.00, <br>
+                            &nbsp;&nbsp;"currency": "USD" <br>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 mt-n5 position-relative z-2">
+    <div class="row g-4">
+        <div class="col-md-4 reveal">
+            <div class="glass-card p-4 text-center border-0 shadow-lg">
+                <h2 class="fw-bold text-gold">140+</h2>
+                <p class="text-muted mb-0 fw-semibold text-uppercase small ls-1">Currencies Supported</p>
+            </div>
+        </div>
+        <div class="col-md-4 reveal">
+            <div class="glass-card p-4 text-center border-0 shadow-lg">
+                <h2 class="fw-bold text-gold">&lt; 80ms</h2>
+                <p class="text-muted mb-0 fw-semibold text-uppercase small ls-1">Global Latency</p>
+            </div>
+        </div>
+        <div class="col-md-4 reveal">
+            <div class="glass-card p-4 text-center border-0 shadow-lg">
+                <h2 class="fw-bold text-gold">SDKs</h2>
+                <p class="text-muted mb-0 fw-semibold text-uppercase small ls-1">C#, JS, Python, Go</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="docs" class="container py-5 my-5">
+    <div class="text-center mb-5 reveal">
+        <h2 class="fw-bold brand-font h1">Built for Modern <span class="text-gold">Architectures</span></h2>
+        <p class="text-muted">Directly link your tenant database to global marketplaces.</p>
+    </div>
+
+
+
+    <div class="row g-5 mt-4">
+        <div class="col-lg-6 reveal">
+            <h4 class="fw-bold mb-4">RESTful Global Endpoints</h4>
+            <div class="accordion accordion-flush" id="apiAccordion">
+                <div class="accordion-item bg-transparent border-bottom">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#api1">
+                            <span class="badge bg-success me-3">GET</span> Retrieve Global Tours
+                        </button>
+                    </h2>
+                    <div id="api1" class="accordion-collapse collapse" data-bs-parent="#apiAccordion">
+                        <div class="accordion-body text-muted">
+                            Fetches a paginated list of all active tours across the entire AtlasPremier ecosystem.
+                            Use <code class="text-gold">tenant_id</code> to filter by specific agency.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item bg-transparent border-bottom">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#api2">
+                            <span class="badge bg-primary me-3">POST</span> Create Agency Booking
+                        </button>
+                    </h2>
+                    <div id="api2" class="accordion-collapse collapse" data-bs-parent="#apiAccordion">
+                        <div class="accordion-body text-muted">
+                            Triggers the booking workflow and notifies the tenant via webhook.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 reveal">
+            <h4 class="fw-bold mb-4">Real-time Webhooks</h4>
+            <div class="p-4 rounded-4 border bg-light">
+                <p class="small text-muted mb-3"><i class="bi bi-lightning-charge-fill text-warning"></i> Event Listeners</p>
+                <div class="d-flex flex-column gap-2">
+                    <div class="d-flex justify-content-between border-bottom pb-2">
+                        <code>tour.created</code>
+                        <span class="text-muted small">New heritage experience listed</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-bottom pb-2">
+                        <code>payment.succeeded</code>
+                        <span class="text-muted small">Global currency payment cleared</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <code>tenant.onboarded</code>
+                        <span class="text-muted small">New agency joined the platform</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Hero Styles */
+    .api-hero {
+        min-height: 60vh;
+        background: #020617 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-glow {
+        position: absolute;
+        top: -10%;
+        right: -10%;
+        width: 50%;
+        height: 50%;
+        background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+        filter: blur(80px);
+    }
+
+    /* Terminal Window */
+    .terminal-window {
+        background: #0f172a;
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        font-family: 'Fira Code', 'Courier New', monospace;
+    }
+
+    .terminal-header {
+        background: rgba(255,255,255,0.05);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+
+    .red {
+        background: #ff5f56;
+    }
+
+    .yellow {
+        background: #ffbd2e;
+    }
+
+    .green {
+        background: #27c93f;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.5);
+        border-radius: 20px;
+    }
+
+    [data-bs-theme="dark"] .glass-card {
+        background: rgba(15, 23, 42, 0.8);
+    }
+
+    .bg-gold-soft {
+        background: rgba(212,175,55,0.1);
+    }
+
+    .border-gold-low {
+        border: 1px solid rgba(212,175,55,0.3) !important;
+    }
+
+    .ls-1 {
+        letter-spacing: 1px;
+    }
+</style>

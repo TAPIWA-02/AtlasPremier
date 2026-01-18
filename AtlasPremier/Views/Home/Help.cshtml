@@ -1,0 +1,209 @@
+﻿@{
+    ViewData["Title"] = "Help Center | AtlasPremier Support";
+}
+
+<div class="help-hero position-relative overflow-hidden">
+    <div class="hero-blur-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+    </div>
+
+    <div class="container py-5 text-center position-relative z-1">
+        <div class="reveal">
+            <h6 class="text-gold text-uppercase fw-bold ls-3 mb-3">Support Concierge</h6>
+            <h1 class="display-3 fw-bold brand-font mb-4">How can we <span class="text-gold italic">assist</span> you today?</h1>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-7">
+                    <div class="glass-search-box p-2 rounded-pill shadow-lg d-flex align-items-center bg-white">
+                        <i class="bi bi-search ms-4 text-gold fs-4"></i>
+                        <input type="text" class="form-control border-0 bg-transparent fs-5 px-3 py-3"
+                               placeholder="Search for bookings, agency setup, or heritage guides...">
+                        <button class="btn btn-ultra-gold rounded-pill px-4 me-1">Search</button>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-center gap-3 text-muted small">
+                        <span>Popular:</span>
+                        <a href="#" class="text-gold text-decoration-none">Booking Policy</a>
+                        <a href="#" class="text-gold text-decoration-none">Agency API</a>
+                        <a href="#" class="text-gold text-decoration-none">Refunds</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 mt-n5 position-relative z-2">
+    <div class="row g-4 reveal">
+        <div class="col-md-4">
+            <div class="ultra-card help-card h-100 p-5 text-center border-0 shadow-sm">
+                <div class="icon-circle bg-gold-soft text-gold mx-auto mb-4">
+                    <i class="bi bi-person-badge fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Traveler Support</h4>
+                <p class="text-muted small mb-4">Manage your global heritage bookings, itineraries, and premium memberships.</p>
+                <a href="#" class="btn btn-link text-gold fw-bold text-decoration-none p-0">Browse Topics <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ultra-card help-card h-100 p-5 text-center border-0 shadow-sm">
+                <div class="icon-circle bg-primary-soft text-primary mx-auto mb-4">
+                    <i class="bi bi-shop-window fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Agency Hub</h4>
+                <p class="text-muted small mb-4">Documentation for tenants on managing shopfronts, listings, and global analytics.</p>
+                <a href="#" class="btn btn-link text-primary fw-bold text-decoration-none p-0">Agent Resources <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ultra-card help-card h-100 p-5 text-center border-0 shadow-sm">
+                <div class="icon-circle bg-dark text-white mx-auto mb-4">
+                    <i class="bi bi-shield-check fs-2"></i>
+                </div>
+                <h4 class="fw-bold mb-3">Trust & Security</h4>
+                <p class="text-muted small mb-4">Global safety standards, verification processes, and cultural heritage protection.</p>
+                <a href="#" class="btn btn-link theme-text fw-bold text-decoration-none p-0">Stay Secure <i class="bi bi-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5 pt-5 g-5">
+        <div class="col-lg-5 reveal">
+            <h2 class="brand-font fw-bold mb-4">Frequently Asked <span class="text-gold">Questions</span></h2>
+            <p class="text-muted">Can't find what you're looking for? Check our quick-start guides or contact our 24/7 global support team.</p>
+            <div class="mt-4 p-4 rounded-4 bg-light d-flex align-items-center gap-3">
+                <div class="fs-1"><i class="bi bi-headset"></i></div>
+                <div>
+                    <h6 class="fw-bold mb-1">Live Concierge Available</h6>
+                    <p class="small text-muted mb-0">Typical response time: <span class="text-success fw-bold">< 5 mins</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 reveal">
+            <div class="accordion accordion-ultra" id="helpAccordion">
+                <div class="accordion-item mb-3 border-0 shadow-sm rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+                            How do I book a Premium Selection tour?
+                        </button>
+                    </h2>
+                    <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#helpAccordion">
+                        <div class="accordion-body text-muted py-4">
+                            Premium tours require a verified AtlasPremier account. Once logged in, you can unlock full itinerary details and book directly via our global secure gateway.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item mb-3 border-0 shadow-sm rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed fw-bold py-4" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+                            Is my local currency supported for payment?
+                        </button>
+                    </h2>
+                    <div id="f2" class="accordion-collapse collapse" data-bs-parent="#helpAccordion">
+                        <div class="accordion-body text-muted py-4">
+                            Yes. Our global checkout automatically converts prices into over 140 currencies. Your payment is held securely in escrow until the tour is verified.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hero Visuals */
+    .help-hero {
+        background: #fdfdfd;
+        padding: 100px 0 150px;
+    }
+
+    .hero-blur-shapes {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.4;
+    }
+
+    .shape-1 {
+        top: -10%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: rgba(212,175,55,0.2);
+    }
+
+    .shape-2 {
+        bottom: 0;
+        right: 0;
+        width: 300px;
+        height: 300px;
+        background: rgba(13,110,253,0.1);
+    }
+
+    /* Ultra Card & Icons */
+    .help-card {
+        transition: all 0.3s ease;
+        border-radius: 24px;
+    }
+
+        .help-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important;
+        }
+
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+    }
+
+    .bg-gold-soft {
+        background: rgba(212,175,55,0.1);
+    }
+
+    .bg-primary-soft {
+        background: rgba(13,110,253,0.1);
+    }
+
+    /* Search Box */
+    .glass-search-box {
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+        .glass-search-box input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+    /* Accordion Customization */
+    .accordion-ultra .accordion-button {
+        background: white;
+        color: var(--text-main);
+    }
+
+        .accordion-ultra .accordion-button:not(.collapsed) {
+            background: white;
+            color: var(--gold);
+            box-shadow: none;
+        }
+
+    .accordion-ultra .accordion-item {
+        border-radius: 16px !important;
+    }
+</style>

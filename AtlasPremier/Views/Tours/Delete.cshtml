@@ -1,0 +1,26 @@
+﻿@model AtlasPremier.Models.Tour
+@{
+    ViewData["Title"] = "Delete Tour";
+}
+
+<div class="container py-5 text-center reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="p-5 border-0 shadow-sm rounded-4 bg-white">
+                <div class="text-danger mb-4">
+                    <i class="bi bi-exclamation-triangle fs-1"></i>
+                </div>
+                <h2 class="brand-font fw-bold">Permanent Removal</h2>
+                <p class="text-muted mb-4">Are you sure you want to delete <strong>"@Model.Title"</strong>? This action cannot be undone.</p>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger py-3">Yes, Delete Permanently</button>
+                        <a asp-action="Index" class="btn btn-link text-muted">No, Keep this Tour</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
