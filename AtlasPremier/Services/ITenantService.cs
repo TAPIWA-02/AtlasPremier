@@ -1,9 +1,10 @@
-﻿using AtlasPremier.Models;
+using AtlasPremier.Models;
 
 namespace AtlasPremier.Services
 {
     public interface ITenantService
     {
+        /// <summary>The Id of the agency whose site is open, or null on the main site.</summary>
         string? GetTenantId();
         Tenant? GetCurrentTenant();
         void SetTenant(Tenant tenant);
@@ -13,14 +14,8 @@ namespace AtlasPremier.Services
     {
         private Tenant? _currentTenant;
 
-        public string? GetTenantId()
-             {
-            // Ensure this returns the Guid string from the Tenant object
-            return _currentTenant?.Id ?? "unknown";
-        }
+        public string? GetTenantId() => _currentTenant?.Id;
         public Tenant? GetCurrentTenant() => _currentTenant;
         public void SetTenant(Tenant tenant) => _currentTenant = tenant;
-       
-       
     }
 }

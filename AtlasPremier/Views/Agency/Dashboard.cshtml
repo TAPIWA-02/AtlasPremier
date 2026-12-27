@@ -13,20 +13,19 @@
     <div class="row g-4 mb-5">
         <div class="col-md-3">
             <div class="agency-card shadow-sm">
-                <p class="text-muted small fw-bold text-uppercase ls-1">Portfolio Revenue</p>
+                <p class="text-muted small fw-bold text-uppercase ls-1">Average Package Price</p>
                 <div class="d-flex align-items-end justify-content-between">
-                    <h2 class="fw-bold mb-0">@Model.TotalRevenue.ToString("C")</h2>
-                    <span class="text-success small mb-1"><i class="bi bi-graph-up"></i> +12%</span>
-                </div>
-                <div class="progress mt-3" style="height: 4px;">
-                    <div class="progress-bar" style="width: 70%; background-color: var(--accent);"></div>
+                    <h2 class="fw-bold mb-0">@Model.AveragePrice.ToString("C")</h2>
+                    <div class="p-2 rounded-circle bg-light text-success">
+                        <i class="bi bi-tag-fill"></i>
+                    </div>
                 </div>
             </div>
         </div>
 
         <div class="col-md-3">
             <div class="agency-card shadow-sm">
-                <p class="text-muted small fw-bold text-uppercase ls-1">Active Travelers</p>
+                <p class="text-muted small fw-bold text-uppercase ls-1">Travelers</p>
                 <div class="d-flex align-items-end justify-content-between">
                     <h2 class="fw-bold mb-0">@Model.TotalTravelers</h2>
                     <div class="p-2 rounded-circle" style="background: var(--accent-glow); color: var(--accent);">
@@ -50,9 +49,9 @@
 
         <div class="col-md-3">
             <div class="agency-card shadow-sm">
-                <p class="text-muted small fw-bold text-uppercase ls-1">New Inquiries</p>
+                <p class="text-muted small fw-bold text-uppercase ls-1">Inquiries (30 days)</p>
                 <div class="d-flex align-items-end justify-content-between">
-                    <h2 class="fw-bold mb-0">@Model.ActiveInquiries</h2>
+                    <h2 class="fw-bold mb-0">@Model.InquiriesLast30Days</h2>
                     <div class="p-2 rounded-circle bg-light text-warning">
                         <i class="bi bi-chat-left-dots-fill"></i>
                     </div>
@@ -109,19 +108,20 @@
                         <thead>
                             <tr class="small text-muted text-uppercase">
                                 <th>Traveler</th>
-                                <th>Email</th>
                                 <th>Date</th>
-                                <th>Action</th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach (var inquiry in Model.RecentInquiries)
                             {
                                 <tr>
-                                    <td class="fw-bold">@inquiry.TravelerName</td>
-                                    <td>@inquiry.TravelerEmail</td>
-                                    <td class="small">@inquiry.SubmittedAt.ToShortDateString()</td>
-                                    <td><a href="#" class="btn btn-sm btn-light">View Details</a></td>
+                                    <td>
+                                        <div class="fw-bold">@inquiry.TravelerName</div>
+                                        <div class="small text-muted text-break">@inquiry.TravelerEmail</div>
+                                    </td>
+                                    <td class="small text-nowrap">@inquiry.SubmittedAt.ToString("MMM dd")</td>
+                                    <td><a asp-action="Inquiries" asp-fragment="@inquiry.Id" class="btn btn-sm btn-light">View</a></td>
                                 </tr>
                             }
                         </tbody>
@@ -136,11 +136,9 @@
                             /* Ultra Professional Table Hover */
 .table-hover tbody tr {
     transition: all 0.2s ease;
-    cursor: pointer;
 }
 .table-hover tbody tr:hover {
-    background-color: rgba(var(--accent-rgb), 0.03) !important;
-    transform: scale(1.002);
+    background-color: var(--accent-glow);
 }
 
 /* Sidebar Active Indicator */

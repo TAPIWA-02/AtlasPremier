@@ -2,7 +2,7 @@
 @{
     var currentTenant = TenantService.GetCurrentTenant();
     var brandName = currentTenant?.Name ?? "Traveler Portal";
-    var accent = currentTenant?.ThemeColor ?? "#d4af37";
+    var accent = currentTenant?.AccentColor ?? Tenant.DefaultColor;
 }
 <!DOCTYPE html>
 <html lang="en">

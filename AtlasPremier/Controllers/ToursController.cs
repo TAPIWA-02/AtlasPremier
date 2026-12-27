@@ -1,48 +1,60 @@
-﻿using AtlasPremier.Data;
+﻿using AtlasPremier.Authorization;
+using AtlasPremier.Data;
 using AtlasPremier.Models;
 using AtlasPremier.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace AtlasPremier.Controllers
 {
+    // Index and Details are public. Everything else is for the agency's own staff.
+    [Authorize(Policy = Policies.AgencyStaff)]
     public class ToursController : Controller
     {
-        private readonly ApplicationDbContext _context;
-        private readonly ITenantService _tenantService; // Add this line
+        private const string EditableFields = "Title,Description,Price,Province,IsGlobalFeatured,IsPremiumOnly,ImageUrl";
 
-        // Update constructor to accept ITenantService
-        public ToursController(ApplicationDbContext context, ITenantService tenantService)
+        private readonly ApplicationDbContext _context;
+        private readonly ITenantService _tenantService;
+        private readonly ITourService _tourService;
+        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IAuthorizationService _authorizationService;
+
+        public ToursController(ApplicationDbContext context, ITenantService tenantService, ITourService tourService,
+            UserManager<ApplicationUser> userManager, IAuthorizationService authorizationService)
         {
+            _userManager = userManager;
+            _authorizationService = authorizationService;
             _context = context;
-            _tenantService = tenantService; // Add this line
+            _tenantService = tenantService;
+            _tourService = tourService;
         }
 
         // GET: Tours
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Tours.ToListAsync());
+            // The main site has no catalog of its own
+            if (_tenantService.GetCurrentTenant() == null)
+            {
+                return RedirectToAction(nameof(HomeController.GlobalDiscovery), "Home");
+            }
+
+            return View(await _context.Tours.OrderBy(t => t.Title).ToListAsync());
         }
 
         // GET: Tours/Details/5
+        [AllowAnonymous]
         public async Task<IActionResult> Details(string id)
         {
-            if (string.IsNullOrEmpty(id))
-            {
-                return NotFound();
-            }
+            var tour = await _tourService.GetVisibleTourAsync(id);
+            if (tour == null) return NotFound();
 
-            var tour = await _context.Tours
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (tour == null)
-            {
-                return NotFound();
-            }
+            // Premium tours show their full description to VIP travelers and the agency's staff only
+            ViewData["Locked"] = tour.IsPremiumOnly
+                && (await _userManager.GetUserAsync(User))?.IsVip != true
+                && !(await _authorizationService.AuthorizeAsync(User, Policies.AgencyStaff)).Succeeded;
 
             return View(tour);
         }
@@ -55,116 +67,76 @@ namespace AtlasPremier.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Title,Description,Price,Province,IsGlobalFeatured,IsPremiumOnly,ImageUrl")] Tour tour)
+        public async Task<IActionResult> Create([Bind(EditableFields)] Tour tour)
         {
-        
-            // These are handled by our Global architecture
-            ModelState.Remove("TenantId");
-            ModelState.Remove("Id");
+            if (!ModelState.IsValid) return View(tour);
 
-            if (ModelState.IsValid)
-            {
-                tour.Id = Guid.NewGuid().ToString("N").Substring(0, 12);
-                // Note: SaveChangesAsync in DbContext handles TenantId if configured correctly,
-                // but keeping your explicit service call is a safe "Double Lock".
-                tour.TenantId = _tenantService.GetTenantId();
-                tour.ImageUrl = "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800";
-                _context.Add(tour);
-                await _context.SaveChangesAsync();
+            // The DbContext sets TenantId to the current agency
+            _context.Tours.Add(tour);
+            await _context.SaveChangesAsync();
 
-                TempData["Success"] = "Tour Package successfully published to your catalog!";
-                return RedirectToAction(nameof(Index));
-            }
-            return View(tour);
+            TempData["Success"] = "Tour Package successfully published to your catalog!";
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Tours/Edit/5
-        // FIXED: Changed parameter to string id
         public async Task<IActionResult> Edit(string id)
         {
-            if (string.IsNullOrEmpty(id))
-            {
-                return NotFound();
-            }
-
-            var tour = await _context.Tours.FindAsync(id);
-            if (tour == null)
-            {
-                return NotFound();
-            }
-            return View(tour);
+            var tour = await FindOwnTourAsync(id);
+            return tour == null ? NotFound() : View(tour);
         }
 
         // POST: Tours/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string id, [Bind("Id,Title,Description,Price,Province,IsGlobalFeatured,IsPremiumOnly, ImageUrl")] Tour tour)
+        public async Task<IActionResult> Edit(string id, [Bind(EditableFields)] Tour form)
         {
-            if (id != tour.Id)
+            var tour = await FindOwnTourAsync(id);
+            if (tour == null) return NotFound();
+
+            if (!ModelState.IsValid)
             {
-                return NotFound();
+                form.Id = tour.Id;
+                return View(form);
             }
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(tour);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!TourExists(tour.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(tour);
+            tour.Title = form.Title;
+            tour.Description = form.Description;
+            tour.Price = form.Price;
+            tour.Province = form.Province;
+            tour.IsGlobalFeatured = form.IsGlobalFeatured;
+            tour.IsPremiumOnly = form.IsPremiumOnly;
+            tour.ImageUrl = form.ImageUrl;
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Tour package updated.";
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Tours/Delete/5
         public async Task<IActionResult> Delete(string id)
         {
-            if (string.IsNullOrEmpty(id))
-            {
-                return NotFound();
-            }
-
-            var tour = await _context.Tours
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (tour == null)
-            {
-                return NotFound();
-            }
-
-            return View(tour);
+            var tour = await FindOwnTourAsync(id);
+            return tour == null ? NotFound() : View(tour);
         }
 
         // POST: Tours/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
-        // FIXED: Changed parameter to string id
         public async Task<IActionResult> DeleteConfirmed(string id)
         {
-            var tour = await _context.Tours.FindAsync(id);
+            var tour = await FindOwnTourAsync(id);
             if (tour != null)
             {
                 _context.Tours.Remove(tour);
+                await _context.SaveChangesAsync();
+                TempData["Success"] = "Tour package deleted.";
             }
 
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool TourExists(string id)
-        {
-            return _context.Tours.Any(e => e.Id == id);
-        }
+        // The tenant filter limits this to the current agency's tours
+        private Task<Tour?> FindOwnTourAsync(string id) => _context.Tours.FirstOrDefaultAsync(t => t.Id == id);
     }
 }

@@ -2,7 +2,7 @@
 
 namespace AtlasPremier.Models
 {
-    public class Inquiry
+    public class Inquiry : IMustHaveTenant
     {
         public string Id { get; set; } = Guid.NewGuid().ToString("N");
 
@@ -12,6 +12,8 @@ namespace AtlasPremier.Models
         [Required, EmailAddress]
         public string TravelerEmail { get; set; } = string.Empty;
 
+        // Optional on the form: keep a blank message as "" instead of rejecting it
+        [DisplayFormat(ConvertEmptyStringToNull = false)]
         public string Message { get; set; } = string.Empty;
 
         public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;

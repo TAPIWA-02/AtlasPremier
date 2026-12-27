@@ -45,19 +45,4 @@
         }, { threshold: 0.5 });
         observer.observe(statsSection);
     }
-
-    // 3. DARK MODE TOGGLE
-    const themeToggle = document.getElementById("themeToggle");
-    const html = document.documentElement;
-
-    themeToggle.addEventListener("click", () => {
-        const currentTheme = html.getAttribute("data-bs-theme");
-        const newTheme = currentTheme === "light" ? "dark" : "light";
-        html.setAttribute("data-bs-theme", newTheme);
-
-        // Change icon
-        const icon = themeToggle.querySelector("i");
-        icon.classList.toggle("bi-moon-stars-fill");
-        icon.classList.toggle("bi-sun-fill");
-    });
 });

@@ -18,9 +18,17 @@
                 </div>
             }
             <h1 class="brand-font fw-bold display-5">@Model.Title</h1>
+            <p class="fs-4 fw-bold text-gold mb-1">@Model.Price.ToString("C")</p>
             <p class="lead text-muted">@Model.Province</p>
             <hr class="my-4">
-            <p style="white-space: pre-line;">@Model.Description</p>
+            @if (ViewData["Locked"] is true)
+            {
+                <div class="alert alert-warning"><i class="bi bi-lock-fill me-2"></i>This is a premium experience. Send an inquiry and the agency will share the full details with you.</div>
+            }
+            else
+            {
+                <p style="white-space: pre-line;">@Model.Description</p>
+            }
         </div>
 
         @* Sidebar Stats *@
@@ -31,7 +39,6 @@
 
                 <form asp-controller="Inquiries" asp-action="Submit" method="post">
                     <input type="hidden" name="TourId" value="@Model.Id" />
-                    <input type="hidden" name="TenantId" value="@Model.TenantId" />
 
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-uppercase">Full Name</label>

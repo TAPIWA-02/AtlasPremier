@@ -2,24 +2,23 @@
 using AtlasPremier.Services;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
-using System.Reflection.Emit;
+using System.Reflection;
 
 namespace AtlasPremier.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
-       
         private readonly ITenantService _tenantService;
-        private readonly string? _tenantId;
+
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, ITenantService tenantService)
              : base(options)
         {
-            // 2. Assign the injected service to your field
             _tenantService = tenantService;
-            _tenantId = _tenantService.GetTenantId();
-            _tenantId = tenantService.GetTenantId();
         }
+
+        // Read each time it is needed. The context is created before the middleware knows which
+        // agency the request is for, so a value stored in the constructor would always be empty.
+        public string? CurrentTenantId => _tenantService.GetTenantId();
 
         public DbSet<Tour> Tours { get; set; }
         public DbSet<Tourist> Tourists { get; set; }
@@ -62,45 +61,53 @@ namespace AtlasPremier.Data
     );
 
 
-            // ONLY apply the Tenant Filter to classes that have the IMustHaveTenant interface
+            // Only entities that belong to an agency get the tenant filter
             foreach (var entityType in builder.Model.GetEntityTypes())
             {
                 if (typeof(IMustHaveTenant).IsAssignableFrom(entityType.ClrType))
                 {
-                    var parameter = System.Linq.Expressions.Expression.Parameter(entityType.ClrType, "e");
-                    // Ensure _tenantId is the GUID of the agency, not just the word "safari"
-                    var body = System.Linq.Expressions.Expression.Equal(
-                        System.Linq.Expressions.Expression.Property(parameter, "TenantId"),
-                        System.Linq.Expressions.Expression.Constant(_tenantId) // This must be the Guid ID
-                    );
-                    builder.Entity(entityType.ClrType).HasQueryFilter(System.Linq.Expressions.Expression.Lambda(body, parameter));
+                    typeof(ApplicationDbContext)
+                        .GetMethod(nameof(ApplyTenantFilter), BindingFlags.Instance | BindingFlags.NonPublic)!
+                        .MakeGenericMethod(entityType.ClrType)
+                        .Invoke(this, new object[] { builder });
                 }
             }
         }
-        public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+
+        // The model is built once and reused for every request, so the filter must refer to the
+        // context's property. EF then reads the current agency for each query.
+        private void ApplyTenantFilter<TEntity>(ModelBuilder builder) where TEntity : class, IMustHaveTenant
         {
-            // AUTOMATION: Automatically set the TenantId whenever a new record is saved
-            foreach (var entry in ChangeTracker.Entries<IMustHaveTenant>().Where(e => e.State == EntityState.Added))
-            {
-                entry.Entity.TenantId = _tenantId ?? "unknown";
-            }
-            return base.SaveChangesAsync(cancellationToken);
-
-            //foreach (var entry in ChangeTracker.Entries<IMustHaveTenant>())
-            //{
-            //    if (entry.State == EntityState.Added)
-            //    {
-            //        // If we forgot to set it in the controller, set it here
-            //        if (string.IsNullOrEmpty(entry.Entity.TenantId))
-            //        {
-            //            entry.Entity.TenantId = _tenantId;
-            //        }
-            //    }
-            //}
-            //return base.SaveChangesAsync(cancellationToken);
-
+            builder.Entity<TEntity>().HasQueryFilter(e => e.TenantId == CurrentTenantId);
         }
 
+        public override int SaveChanges(bool acceptAllChangesOnSuccess)
+        {
+            ApplyTenantRules();
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
 
+        public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
+        {
+            ApplyTenantRules();
+            return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
+        }
+
+        private void ApplyTenantRules()
+        {
+            foreach (var entry in ChangeTracker.Entries<IMustHaveTenant>())
+            {
+                if (entry.State == EntityState.Added && string.IsNullOrEmpty(entry.Entity.TenantId))
+                {
+                    entry.Entity.TenantId = CurrentTenantId
+                        ?? throw new InvalidOperationException($"{entry.Metadata.ClrType.Name} must belong to an agency.");
+                }
+                else if (entry.State == EntityState.Modified)
+                {
+                    // A saved record never moves to another agency
+                    entry.Property(nameof(IMustHaveTenant.TenantId)).IsModified = false;
+                }
+            }
+        }
     }
 }

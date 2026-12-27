@@ -1,0 +1,54 @@
+@model AtlasPremier.Models.CreateAgencyViewModel
+
+@{
+    ViewData["Title"] = "Start Your Agency";
+}
+
+<div class="container py-5 reveal">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="agency-card shadow-sm border-0 rounded-4 p-4 p-md-5">
+                <h1 class="brand-font fw-bold h2">Start Your Agency</h1>
+                <p class="text-muted mb-4">Your agency gets its own address on the network, with your name, logo and color.</p>
+
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label fw-bold small"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Safari Agency" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Subdomain" class="form-label fw-bold small"></label>
+                            <input asp-for="Subdomain" class="form-control" placeholder="safari" autocapitalize="none" />
+                            <span asp-validation-for="Subdomain" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ContactEmail" class="form-label fw-bold small"></label>
+                            <input asp-for="ContactEmail" class="form-control" />
+                            <span asp-validation-for="ContactEmail" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ThemeColor" class="form-label fw-bold small"></label>
+                            <input asp-for="ThemeColor" type="color" class="form-control form-control-color" />
+                            <span asp-validation-for="ThemeColor" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="WelcomeMessage" class="form-label fw-bold small"></label>
+                            <textarea asp-for="WelcomeMessage" class="form-control" rows="2" placeholder="The headline visitors see on your home page"></textarea>
+                            <span asp-validation-for="WelcomeMessage" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-ultra mt-4">Create Agency</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

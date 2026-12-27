@@ -131,6 +131,7 @@ h1, h2, h3, .brand-text {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
     border: 1px solid var(--bs-border-color);
+    border-radius: 1.25rem;
 }
 
 /* Custom variables for theme toggle support */
@@ -152,4 +153,53 @@ h1, h2, h3, .brand-text {
 
 .theme-aware-muted {
     color: var(--ultra-text-secondary) !important;
+}
+
+/* --- SHARED BUTTONS & CARDS --- */
+.btn-premium, .btn-ultra-gold {
+    background-color: var(--accent, #d4af37);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: transform 0.3s, filter 0.3s;
+}
+
+    .btn-premium:hover, .btn-ultra-gold:hover {
+        background-color: var(--accent, #d4af37);
+        color: #fff;
+        filter: brightness(0.9);
+        transform: translateY(-2px);
+    }
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    backdrop-filter: blur(8px);
+}
+
+    .btn-glass:hover {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+    }
+
+.btn-link-ultra {
+    color: var(--accent, #d4af37);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.soft-card {
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    border-radius: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

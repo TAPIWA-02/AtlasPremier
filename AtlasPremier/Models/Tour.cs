@@ -27,8 +27,7 @@ namespace AtlasPremier.Models
         public string? Province { get; set; } // e.g., "Matabeleland North" for Victoria Falls
 
         // --- The Security Wall ---
-        [Required]
-        public string? TenantId { get; set; }
+        public string TenantId { get; set; } = string.Empty;
         public string? ImageUrl { get; set; }
         public string? Location { get; set; }
     }
