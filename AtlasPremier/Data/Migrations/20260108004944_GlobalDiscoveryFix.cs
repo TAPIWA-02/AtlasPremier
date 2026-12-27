@@ -10,9 +10,10 @@ namespace AtlasPremier.Data.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "LogoPath",
-                table: "Tenants");
+            // LogoPath only exists in databases created before the migrations were rewritten,
+            // so a new database has nothing to drop here.
+            migrationBuilder.Sql(
+                "IF COL_LENGTH(N'Tenants', N'LogoPath') IS NOT NULL ALTER TABLE [Tenants] DROP COLUMN [LogoPath];");
 
             
 

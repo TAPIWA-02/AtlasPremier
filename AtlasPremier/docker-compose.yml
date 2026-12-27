@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # The Database Chamber
   atlas-db:
@@ -7,11 +5,16 @@ services:
     container_name: atlas_sql_server
     environment:
       - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD:?Copy .env.example to .env and set a password}
     ports:
-      - "1433:1433"
+      - "127.0.0.1:1433:1433"
     volumes:
-      - atlas-db-data:/var/opt/mssql/data
+      - atlas-db-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
     networks:
       - atlas-network
 
@@ -23,11 +26,12 @@ services:
     container_name: atlas_web_app
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      - ConnectionStrings__DefaultConnection=Server=atlas-db;Database=AtlasPremierDb;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True;
+      - ConnectionStrings__DefaultConnection=Server=atlas-db;Database=AtlasPremierDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;
     ports:
-      - "8080:80"
+      - "8080:8080"
     depends_on:
-      - atlas-db
+      atlas-db:
+        condition: service_healthy
     networks:
       - atlas-network
 
@@ -35,6 +39,5 @@ networks:
   atlas-network:
     driver: bridge
 
-# Fixed Indentation here:
 volumes:
   atlas-db-data:
