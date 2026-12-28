@@ -19,8 +19,14 @@ namespace AtlasPremier.Controllers
             _tenantService = tenantService;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
+            // Real, network-wide numbers for the metrics section
+            var tours = _context.Tours.IgnoreQueryFilters();
+            ViewData["AgencyCount"] = await _context.Tenants.CountAsync();
+            ViewData["TourCount"] = await tours.CountAsync();
+            ViewData["ProvinceCount"] = await tours.Where(t => t.Province != null).Select(t => t.Province).Distinct().CountAsync();
+
             // Get the tenant that was set by the middleware
             var currentTenant = _tenantService.GetCurrentTenant();
 

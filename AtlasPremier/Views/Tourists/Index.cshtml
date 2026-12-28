@@ -71,7 +71,7 @@
                                 <div class="py-4">
                                     <i class="bi bi-people fs-1 d-block mb-3 opacity-25"></i>
                                     <h5>No travelers found</h5>
-                                    <p class="small">Start by adding your first client to this agency.</p>
+                                    <p class="small">@(ViewData["Search"] is string term ? $"Nothing matches \"{term}\"." : "Start by adding your first client to this agency.")</p>
                                 </div>
                             </td>
                         </tr>

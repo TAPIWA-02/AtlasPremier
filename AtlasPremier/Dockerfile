@@ -1,7 +1,5 @@
-﻿# 1. Use the .NET 10 SDK to build
+# 1. Use the .NET 10 SDK to build
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-...
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /src
 
 COPY ["AtlasPremier.csproj", "./"]
@@ -17,5 +15,7 @@ RUN dotnet publish "AtlasPremier.csproj" -c Release -o /app/publish
 # 3. Use the .NET 10 Runtime to run
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
+# .NET listens on 8080 in containers
+EXPOSE 8080
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "AtlasPremier.dll"]

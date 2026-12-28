@@ -26,21 +26,21 @@
 <div class="container py-5" id="marketplace">
     <div class="glass-search p-3 rounded-pill mb-5 shadow-lg d-flex align-items-center gap-3 reveal">
         <i class="bi bi-search ms-4 text-gold fs-5"></i>
-        <input type="text" id="ultraSearch" class="form-control border-0 bg-transparent fs-5 theme-text" placeholder="Search by Country, Agency, or Keyword...">
+        <input type="text" id="ultraSearch" class="form-control border-0 bg-transparent fs-5 theme-text" placeholder="Search by name, province or keyword...">
         <div class="vr mx-2 opacity-10"></div>
-        <select class="form-select border-0 bg-transparent fw-bold" style="width: 220px;">
-            <option selected>All Regions</option>
-            <option>Africa</option>
-            <option>Europe</option>
-            <option>Americas</option>
-            <option>Asia & Pacific</option>
+        <select id="provinceFilter" class="form-select border-0 bg-transparent fw-bold" style="width: 220px;" aria-label="Province">
+            <option value="" selected>All Provinces</option>
+            @foreach (var province in Model.Select(t => t.Province).Where(p => !string.IsNullOrWhiteSpace(p)).Distinct().Order())
+            {
+                <option value="@province">@province</option>
+            }
         </select>
     </div>
 
     <div class="row g-5" id="tourGrid">
         @foreach (var tour in Model)
         {
-            <div class="col-xl-4 col-lg-6 tour-card-wrapper reveal">
+            <div class="col-xl-4 col-lg-6 tour-card-wrapper reveal" data-province="@tour.Province">
                 <div class="ultra-card h-100 border-0 shadow-lg position-relative overflow-hidden">
 
                     @if (tour.IsPremiumOnly)
@@ -68,18 +68,18 @@
                             </div>
                         </div>
 
-                        <p class="text-muted line-clamp-3 mb-4">@tour.Description</p>
+                        <p class="text-muted line-clamp-3 mb-4">@(tour.IsPremiumOnly ? "A premium experience. Contact the agency for the full details." : tour.Description)</p>
 
                         <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
                             <div class="agency-info d-flex align-items-center">
                                 <div class="agency-dot me-2"></div>
-                                <span class="small fw-bold text-uppercase opacity-50">Verified Partner Agent</span>
+                                <span class="small fw-bold text-uppercase opacity-50">Partner Agency</span>
                             </div>
 
                             @if (tour.IsPremiumOnly)
                             {
-                                <a asp-action="PremiumUnlock" class="btn btn-ultra-gold btn-sm rounded-pill px-4">
-                                    <i class="bi bi-unlock-fill me-2"></i>Access Details
+                                <a asp-controller="Tours" asp-action="Details" asp-route-id="@tour.Id" class="btn btn-ultra-gold btn-sm rounded-pill px-4">
+                                    <i class="bi bi-lock-fill me-2"></i>Request Access
                                 </a>
                             }
                             else
@@ -95,6 +95,8 @@
             </div>
         }
     </div>
+
+    <p id="noTours" class="text-center text-muted py-5 @(Model.Any() ? "d-none" : "")">No experiences found.</p>
 </div>
 
 <style>
@@ -234,12 +236,19 @@
 
 <script>
     // Real-time Global Search
-    document.getElementById('ultraSearch').addEventListener('keyup', function() {
-        let filter = this.value.toLowerCase();
-        let cards = document.querySelectorAll('.tour-card-wrapper');
-        cards.forEach(card => {
-            let text = card.textContent.toLowerCase();
-            card.style.display = text.includes(filter) ? '' : 'none';
+    const search = document.getElementById('ultraSearch');
+    const province = document.getElementById('provinceFilter');
+    const applyFilters = () => {
+        const text = search.value.trim().toLowerCase();
+        let shown = 0;
+        document.querySelectorAll('.tour-card-wrapper').forEach(card => {
+            const match = card.textContent.toLowerCase().includes(text)
+                && (!province.value || card.dataset.province === province.value);
+            card.style.display = match ? '' : 'none';
+            if (match) shown++;
         });
-    });
+        document.getElementById('noTours').classList.toggle('d-none', shown > 0);
+    };
+    search.addEventListener('input', applyFilters);
+    province.addEventListener('change', applyFilters);
 </script>

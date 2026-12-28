@@ -13,10 +13,7 @@
                 </div>
 
                 <form asp-action="Edit">
-                    <div asp-validation-summary="ModelOnly" class="text-danger mb-4"></div>
-                    <input type="hidden" asp-for="Id" />
-                    @* Crucial: Keep TenantId hidden so it doesn't get lost on save *@
-                    <input type="hidden" asp-for="TenantId" />
+                    <div asp-validation-summary="All" class="text-danger small mb-3"></div>
 
                     <div class="row g-4">
                         <div class="col-md-8">
@@ -28,7 +25,12 @@
                             <input asp-for="Price" class="form-control form-control-lg border-0 bg-light" />
                         </div>
 
-                        <div class="col-md-12">
+                        <div class="col-md-6">
+                            <label asp-for="Province" class="form-label fw-bold small uppercase">Province / Region</label>
+                            <input asp-for="Province" class="form-control border-0 bg-light" />
+                        </div>
+
+                        <div class="col-md-6">
                             <label class="form-label fw-bold small uppercase">Cover Image URL</label>
                             <input asp-for="ImageUrl" class="form-control border-0 bg-light" placeholder="https://..." />
                         </div>
@@ -36,6 +38,20 @@
                         <div class="col-12">
                             <label class="form-label fw-bold small uppercase">Description</label>
                             <textarea asp-for="Description" class="form-control border-0 bg-light" rows="6"></textarea>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check form-switch p-3 bg-light rounded-3">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="IsGlobalFeatured">
+                                <label class="form-check-label fw-bold" asp-for="IsGlobalFeatured">Feature on Global Hub</label>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-check form-switch p-3 bg-light rounded-3">
+                                <input class="form-check-input ms-0 me-2" type="checkbox" asp-for="IsPremiumOnly">
+                                <label class="form-check-label fw-bold" asp-for="IsPremiumOnly">Premium Access Only</label>
+                            </div>
                         </div>
                     </div>
 

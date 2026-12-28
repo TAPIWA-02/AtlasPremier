@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<AtlasPremier.Models.Tenant>
+@inject Microsoft.Extensions.Options.IOptions<PlatformOptions> Platform
 
 @{
     ViewData["Title"] = "Agency Management";
@@ -22,7 +23,6 @@
                     <th class="ps-4">Agency / Brand</th>
                     <th>Subdomain</th>
                     <th>Contact</th>
-                    <th>Status</th>
                     <th class="text-end pe-4">Actions</th>
                 </tr>
             </thead>
@@ -32,7 +32,7 @@
                     <tr>
                         <td class="ps-4">
                             <div class="d-flex align-items-center">
-                                <div class="rounded-circle me-3" style="width: 10px; height: 10px; background-color: @agency.ThemeColor"></div>
+                                <div class="rounded-circle me-3" style="width: 10px; height: 10px; background-color: @agency.AccentColor"></div>
                                 <div>
                                     <div class="fw-bold">@agency.Name</div>
                                     <small class="text-muted">ID: @agency.Id.Substring(0, 8)</small>
@@ -45,18 +45,11 @@
                         <td>
                             <div class="small">@agency.ContactEmail</div>
                         </td>
-                        <td>
-                            <span class="badge bg-success-subtle text-success rounded-pill px-3">Active</span>
-                        </td>
                         <td class="text-end pe-4">
                             <div class="btn-group btn-group-sm">
-                                @* The @() ensures the variable is evaluated before appending the rest of the string *@
-                                <a href="http://@(agency.Identifier).localhost:xxxx" target="_blank" class="btn btn-outline-secondary" title="Visit Site">
+                                <a href="@AgencyHost.GetUrl(Context.Request, agency.Identifier, Platform.Value.BaseDomain)" target="_blank" class="btn btn-outline-secondary" title="Visit Site">
                                     <i class="bi bi-box-arrow-up-right"></i>
                                 </a>
-                                <button class="btn btn-outline-danger" title="Suspend">
-                                    <i class="bi bi-slash-circle"></i>
-                                </button>
                             </div>
                         </td>
                     </tr>

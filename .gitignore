@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local secrets and files uploaded while the site runs
+.env
+AtlasPremier/wwwroot/uploads/logos/

@@ -32,6 +32,13 @@ namespace AtlasPremier.Services
         return await _context.Tours.FindAsync(id);
     }
 
+    public async Task<Tour?> GetVisibleTourAsync(string id)
+    {
+        return await _context.Tours
+            .IgnoreQueryFilters()
+            .FirstOrDefaultAsync(t => t.Id == id && (t.IsGlobalFeatured || t.TenantId == _context.CurrentTenantId));
+    }
+
     public async Task CreateTourAsync(Tour tour)
     {
         _context.Tours.Add(tour);

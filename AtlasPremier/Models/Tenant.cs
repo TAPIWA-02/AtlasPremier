@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.RegularExpressions;
 
 namespace AtlasPremier.Models
 {
@@ -29,6 +30,14 @@ namespace AtlasPremier.Models
 
             // We will use LogoUrl for the path to keep it simple
             [Display(Name = "Theme Color")]
+            [RegularExpression(ColorPattern, ErrorMessage = "Use a hex color such as #d4af37.")]
             public string? ThemeColor { get; set; }
+
+            public const string ColorPattern = "^#[0-9a-fA-F]{6}$";
+            public const string DefaultColor = "#d4af37";
+
+            /// <summary>ThemeColor for use in CSS: always a plain hex color, whatever is stored.</summary>
+            public string AccentColor =>
+                ThemeColor != null && Regex.IsMatch(ThemeColor, ColorPattern) ? ThemeColor : DefaultColor;
     }
 }

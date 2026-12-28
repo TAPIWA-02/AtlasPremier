@@ -1,4 +1,5 @@
-﻿using AtlasPremier.Data;
+using AtlasPremier.Authorization;
+using AtlasPremier.Data;
 using AtlasPremier.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -6,9 +7,11 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AtlasPremier.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = Policies.AgencyStaff)]
     public class TouristsController : Controller
     {
+        private const string EditableFields = "FullName,Email,PassportNumber,Nationality,DateOfBirth";
+
         private readonly ApplicationDbContext _context;
 
         public TouristsController(ApplicationDbContext context)
@@ -16,16 +19,28 @@ namespace AtlasPremier.Controllers
             _context = context;
         }
 
-        // GET: Tourists
-        public async Task<IActionResult> Index()
+        // GET: Tourists?q=name
+        public async Task<IActionResult> Index(string? q)
         {
-            // Because of our Global Query Filter, this ONLY returns 
+            // Because of our Global Query Filter, this ONLY returns
             // tourists belonging to the current agency!
-            var tourists = await _context.Tourists
-                .OrderByDescending(t => t.CreatedAt)
-                .ToListAsync();
+            var tourists = _context.Tourists.AsQueryable();
 
-            return View(tourists);
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                var term = q.Trim();
+                tourists = tourists.Where(t => t.FullName.Contains(term) || t.Email.Contains(term) || t.Nationality.Contains(term));
+                ViewData["Search"] = term;
+            }
+
+            return View(await tourists.OrderByDescending(t => t.CreatedAt).ToListAsync());
+        }
+
+        // GET: Tourists/Details/5
+        public async Task<IActionResult> Details(int id)
+        {
+            var tourist = await FindOwnTouristAsync(id);
+            return tourist == null ? NotFound() : View(tourist);
         }
 
         // GET: Tourists/Create
@@ -33,87 +48,60 @@ namespace AtlasPremier.Controllers
         {
             return View();
         }
-     
 
         // POST: Tourists/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FullName,Email,PassportNumber,Nationality,DateOfBirth")] Tourist tourist)
+        public async Task<IActionResult> Create([Bind(EditableFields)] Tourist tourist)
         {
-            if (ModelState.IsValid)
-            {
-                // We DON'T set TenantId here manually. 
-                // Our 'SaveChangesAsync' in ApplicationDbContext handles it!
-                _context.Add(tourist);
-                await _context.SaveChangesAsync();
-                TempData["Success"] = "Traveler profile created successfully."; // Trigger Toast
-                return RedirectToAction(nameof(Index));
-            }
-            return View(tourist);
+            if (!ModelState.IsValid) return View(tourist);
+
+            // We DON'T set TenantId here manually.
+            // Our 'SaveChangesAsync' in ApplicationDbContext handles it!
+            _context.Tourists.Add(tourist);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Traveler profile created successfully."; // Trigger Toast
+            return RedirectToAction(nameof(Index));
         }
-        [HttpPost]
-       
 
-        [HttpPost]
-       
-        // GET: Tourists/Details/5
-        public async Task<IActionResult> Details(int? id)
+        // GET: Tourists/Edit/5
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id == null) return NotFound();
-
-            var tourist = await _context.Tourists
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (tourist == null) return NotFound();
-
-            return View(tourist);
-        }
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null) return NotFound();
-
-            // The Global Filter ensures you can't edit a tourist from another agency
-            var tourist = await _context.Tourists.FindAsync(id);
-            if (tourist == null) return NotFound();
-
-            return View(tourist);
+            var tourist = await FindOwnTouristAsync(id);
+            return tourist == null ? NotFound() : View(tourist);
         }
 
         // POST: Tourists/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,FullName,Email,PassportNumber,Nationality,DateOfBirth,TenantId")] Tourist tourist)
+        public async Task<IActionResult> Edit(int id, [Bind(EditableFields)] Tourist form)
         {
-            if (id != tourist.Id) return NotFound();
+            var tourist = await FindOwnTouristAsync(id);
+            if (tourist == null) return NotFound();
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                try
-                {
-                    _context.Update(tourist);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!TouristExists(tourist.Id)) return NotFound();
-                    else throw;
-                }
-                return RedirectToAction(nameof(Index));
+                form.Id = tourist.Id;
+                return View(form);
             }
-            return View(tourist);
+
+            tourist.FullName = form.FullName;
+            tourist.Email = form.Email;
+            tourist.PassportNumber = form.PassportNumber;
+            tourist.Nationality = form.Nationality;
+            tourist.DateOfBirth = form.DateOfBirth;
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Traveler profile updated.";
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Tourists/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int id)
         {
-            if (id == null) return NotFound();
-
-            var tourist = await _context.Tourists
-                .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (tourist == null) return NotFound();
-
-            return View(tourist);
+            var tourist = await FindOwnTouristAsync(id);
+            return tourist == null ? NotFound() : View(tourist);
         }
 
         // POST: Tourists/Delete/5
@@ -121,19 +109,18 @@ namespace AtlasPremier.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var tourist = await _context.Tourists.FindAsync(id);
+            var tourist = await FindOwnTouristAsync(id);
             if (tourist != null)
             {
                 _context.Tourists.Remove(tourist);
-                TempData["Success"] = "Traveler records removed securely."; // Trigger Toast
                 await _context.SaveChangesAsync();
+                TempData["Success"] = "Traveler records removed securely."; // Trigger Toast
             }
+
             return RedirectToAction(nameof(Index));
         }
-     
-        private bool TouristExists(int id)
-        {
-            return _context.Tourists.Any(e => e.Id == id);
-        }
+
+        // The tenant filter limits this to the current agency's travelers
+        private Task<Tourist?> FindOwnTouristAsync(int id) => _context.Tourists.FirstOrDefaultAsync(t => t.Id == id);
     }
 }
